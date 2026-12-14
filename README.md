@@ -1,6 +1,6 @@
 # plane-skill
 
-An agent skill that reads and updates a [Plane](https://plane.so) board through the Plane REST API. With it, an agent lists tickets, syncs ticket states and dates with shipped git work, and proposes new tickets for you to confirm.
+An agent skill that reads and updates a [Plane](https://plane.so) board through the Plane REST API. It lists tickets, proposes new ones for you to confirm, and syncs ticket states and dates with shipped git work. It uses your project's modules, labels and sprint dates to plan work and flag tickets for owner review.
 
 The skill lives in `skills/plane/`. `SKILL.md` holds the instructions, `scripts/plane.ts` is the command-line tool the agent runs with Bun or Node, and `templates/` holds the Markdown templates the agent fills in for bug reports (`bug-report.md`), features (`feature.md`), feedback or requests (`feedback.md`), and research (`research.md`).
 
@@ -88,7 +88,7 @@ The agent runs these commands, and you can run them too:
 
 ```sh
 bun skills/plane/scripts/plane.ts issues WEB
-bun skills/plane/scripts/plane.ts issues WEB "Backend"
+bun skills/plane/scripts/plane.ts issues WEB "Bug fixes"
 bun skills/plane/scripts/plane.ts api GET /users/me/
 bun skills/plane/scripts/plane.ts api GET '/workspaces/{ws}/projects/' --all
 ```
